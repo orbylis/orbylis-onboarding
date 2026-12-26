@@ -17,6 +17,7 @@
   </schema>
   <schema path="/io/elementary/settings-daemon/interface/" id="io.elementary.settings-daemon.interface">
     <key name="accent-color" type="s"><default>'auto'</default></key>
+    <key name="theme" type="s"><default>'watson'</default></key>
   </schema>
   <schema path="/io/elementary/appcenter/settings/" id="io.elementary.appcenter.settings">
     <key name="automatic-updates" type="b"><default>false</default></key>

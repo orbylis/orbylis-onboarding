@@ -429,6 +429,20 @@ private void the_look_is_saved () {
     assert_cmpstr (settings.get_string ("prefer-dark-schedule"), EQ, "disabled");
     assert_cmpstr (settings.get_string ("color-scheme"), EQ, "no-preference");
 
+    Gtk.ToggleButton[] themes = {};
+    foreach (var widget in all (page, typeof (Gtk.ToggleButton))) {
+        var button = (Gtk.ToggleButton) widget;
+        if (button.action_target != null && button.action_name == "theme.theme") {
+            themes += button;
+        }
+    }
+    var interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+    assert_true (themes[0].active);
+    themes[1].clicked ();
+    assert_cmpstr (interface_settings.get_string ("theme"), EQ, "stained-glass");
+    themes[0].clicked ();
+    assert_cmpstr (interface_settings.get_string ("theme"), EQ, "watson");
+
     // Teal goes by the stylesheet's name for it
     var teal = (Gtk.CheckButton) checks[4];
     assert_cmpstr (teal.action_target.get_string (), EQ, "mint");

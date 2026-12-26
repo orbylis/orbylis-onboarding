@@ -29,53 +29,94 @@ granite-listitem.link box {
     padding: 0 0.5em;
 }
 
+/* A small desktop: the wallpaper (set from StyleView), a window with a sidebar and a header bar, and a dock */
 desktop-preview {
-    --accent-color-300: hsl(from var(--accent-color) h s calc(l + 10));
-
+    background-color: var(--BLUEBERRY-500);
     background-position: center;
-    background-repeat: no-repeat;
-    background-size: 86px 64px, cover;
+    background-size: cover;
     min-width: 92px;
     min-height: 64px;
     margin: 6px 6px 12px 12px;
 }
 
-desktop-preview.prefer-default {
-    background-color: white;
-    background-image:
-        url("resource:///com/oculusdesktop/onboarding/appearance-default.svg"),
-        linear-gradient(
-            to bottom,
-            color-mix(in srgb, var(--accent-color-300) 10%, transparent),
-            color-mix(in srgb, var(--accent-color) 10%, transparent)
-        );
+desktop-preview .preview-window {
+    border-radius: 4px;
+    margin-bottom: 6px;
+    min-height: 40px;
+    min-width: 64px;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, black 10%, transparent),
+        0 2px 4px color-mix(in srgb, black 30%, transparent);
 }
 
-desktop-preview.prefer-dark {
-    background-color: var(--BLACK-400);
-    background-image:
-        url("resource:///com/oculusdesktop/onboarding/appearance-dark.svg"),
-        linear-gradient(
-            to bottom,
-            color-mix(in srgb, var(--accent-color-300) 10%, transparent),
-            color-mix(in srgb, var(--accent-color) 10%, transparent)
-        );
+desktop-preview .preview-window .sidebar {
+    background: #e4e4e4;
+    border-radius: 4px 0 0 4px;
+    min-width: 22px;
 }
 
-desktop-preview.prefer-scheduled {
-    background-size: 86px 64px, cover, cover;
-    background-image:
-        url("resource:///com/oculusdesktop/onboarding/appearance-scheduled.svg"),
-        linear-gradient(
-            to bottom,
-            color-mix(in srgb, var(--accent-color-300) 10%, transparent),
-            color-mix(in srgb, var(--accent-color) 10%, transparent)
-        ),
-        linear-gradient(
-            120deg,
-            white 50%,
-            var(--BLACK-400) 51%
-        );
+desktop-preview .preview-window .header {
+    background: #ededed;
+    border-radius: 0 4px 0 0;
+    min-height: 9px;
+}
+
+desktop-preview .preview-window .content {
+    background: #fafafa;
+    border-radius: 0 0 4px 0;
+}
+
+desktop-preview .preview-dock {
+    background: color-mix(in srgb, #fafafa 60%, transparent);
+    border-radius: 2px;
+    margin-bottom: 3px;
+    min-height: 6px;
+    min-width: 46px;
+}
+
+desktop-preview.prefer-dark .preview-window .sidebar {
+    background: #3b3b3b;
+}
+
+desktop-preview.prefer-dark .preview-window .header {
+    background: #404040;
+}
+
+desktop-preview.prefer-dark .preview-window .content {
+    background: #333;
+}
+
+desktop-preview.prefer-dark .preview-dock {
+    background: color-mix(in srgb, #444 60%, transparent);
+}
+
+/* Light on one side of the diagonal and dark on the other */
+desktop-preview.prefer-scheduled .preview-window .header {
+    background: linear-gradient(120deg, #ededed 55%, #404040 56%);
+}
+
+desktop-preview.prefer-scheduled .preview-window .content {
+    background: linear-gradient(120deg, #fafafa 40%, #333 41%);
+}
+
+/* Stained Glass: the sidebar, header bar and dock turn see-through, stained and blurred */
+desktop-preview.glass .preview-window .sidebar,
+desktop-preview.glass .preview-window .header {
+    background: color-mix(in srgb, color-mix(in srgb, #fafafa, var(--accent-color) 25%) 55%, transparent);
+    backdrop-filter: blur(6px);
+}
+
+desktop-preview.glass.prefer-dark .preview-window .sidebar,
+desktop-preview.glass.prefer-dark .preview-window .header {
+    background: color-mix(in srgb, color-mix(in srgb, #333, var(--accent-color) 25%) 55%, transparent);
+}
+
+desktop-preview.glass .preview-dock {
+    background: color-mix(in srgb, color-mix(in srgb, #fafafa, var(--accent-color) 30%) 55%, transparent);
+}
+
+desktop-preview.glass.prefer-dark .preview-dock {
+    background: color-mix(in srgb, color-mix(in srgb, #333, var(--accent-color) 30%) 55%, transparent);
 }
 
 image.logo {

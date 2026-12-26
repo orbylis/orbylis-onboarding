@@ -119,6 +119,32 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         }
 
         custom_bin.child_spacing = DOUBLE;
+
+        // Absent with an older settings daemon, which then has nothing to choose
+        var interface_settings = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        if (interface_settings.settings_schema.has_key ("theme")) {
+            var theme_actions = new SimpleActionGroup ();
+            theme_actions.add_action (interface_settings.create_action ("theme"));
+
+            // The previews below are drawn in the theme picked here, so there is one set of them
+            var theme_box = new Gtk.Box (HORIZONTAL, 0) {
+                halign = CENTER
+            };
+            theme_box.add_css_class ("linked");
+            theme_box.append (create_theme_button ("watson", "Watson"));
+            theme_box.append (create_theme_button ("stained-glass", _("Stained Glass")));
+            theme_box.insert_action_group ("theme", theme_actions);
+            theme_box.update_property_value ({LABEL}, {_("Theme")});
+            custom_bin.append (theme_box);
+
+            DesktopPreview[] previews = { prefer_default_card, prefer_dark_card, prefer_scheduled_card };
+            ulong handler = interface_settings.changed["theme"].connect (() => {
+                show_theme (previews, interface_settings.get_string ("theme"));
+            });
+            destroy.connect (() => interface_settings.disconnect (handler));
+            show_theme (previews, interface_settings.get_string ("theme"));
+        }
+
         custom_bin.append (color_scheme_box);
         custom_bin.append (accent_box);
 
@@ -130,31 +156,26 @@ public class Onboarding.StyleView : AbstractOnboardingView {
             var background_provider = new Gtk.CssProvider ();
             background_provider.load_from_string (
                 """
-                .prefer-default {
-                    background-image:
-                        url("resource:///com/oculusdesktop/onboarding/appearance-default.svg"),
-                        url("%s");
+                desktop-preview {
+                    background-image: url("%s");
                 }
 
-                .prefer-dark {
-                    background-size: 86px 64px, cover, cover;
+                desktop-preview.prefer-dark {
                     background-image:
-                        url("resource:///com/oculusdesktop/onboarding/appearance-dark.svg"),
                         linear-gradient(
                             to bottom,
-                            color-mix(in srgb, black 45%, transparent),
-                            color-mix(in srgb, black 45%, transparent)
+                            color-mix(in srgb, black 45%%, transparent),
+                            color-mix(in srgb, black 45%%, transparent)
                         ),
                         url("%s");
                 }
 
-                .prefer-scheduled {
+                desktop-preview.prefer-scheduled {
                     background-image:
-                        url("resource:///com/oculusdesktop/onboarding/appearance-scheduled.svg"),
                         linear-gradient(
                             120deg,
-                            transparent 50%,
-                            color-mix(in srgb, black 45%, transparent) 51%
+                            transparent 50%%,
+                            color-mix(in srgb, black 45%%, transparent) 51%%
                         ),
                         url("%s");
                 }
@@ -194,13 +215,72 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         });
     }
 
+    private Gtk.ToggleButton create_theme_button (string theme, string name) {
+        return new Gtk.ToggleButton.with_label (name) {
+            action_name = "theme.theme",
+            action_target = new Variant.string (theme),
+            width_request = 130
+        };
+    }
+
+    private static void show_theme (DesktopPreview[] previews, string theme) {
+        foreach (var preview in previews) {
+            if (theme == "stained-glass") {
+                preview.add_css_class ("glass");
+            } else {
+                preview.remove_css_class ("glass");
+            }
+        }
+    }
+
     private class DesktopPreview : Gtk.Widget {
         class construct {
             set_css_name ("desktop-preview");
+            set_layout_manager_type (typeof (Gtk.BinLayout));
         }
 
         construct {
             add_css_class (Granite.CssClass.CARD);
+
+            // A window with a sidebar and a header bar, the parts a theme changes
+            var sidebar = new Gtk.Box (HORIZONTAL, 0);
+            sidebar.add_css_class ("sidebar");
+
+            var header = new Gtk.Box (HORIZONTAL, 0);
+            header.add_css_class ("header");
+
+            var content = new Gtk.Box (HORIZONTAL, 0) {
+                vexpand = true
+            };
+            content.add_css_class ("content");
+
+            var column = new Gtk.Box (VERTICAL, 0) {
+                hexpand = true
+            };
+            column.append (header);
+            column.append (content);
+
+            var window = new Gtk.Box (HORIZONTAL, 0) {
+                halign = CENTER,
+                valign = CENTER
+            };
+            window.add_css_class ("preview-window");
+            window.append (sidebar);
+            window.append (column);
+            window.set_parent (this);
+
+            var dock = new Gtk.Box (HORIZONTAL, 0) {
+                halign = CENTER,
+                valign = END
+            };
+            dock.add_css_class ("preview-dock");
+            dock.set_parent (this);
+        }
+
+        ~DesktopPreview () {
+            while (get_first_child () != null) {
+                get_first_child ().unparent ();
+            }
         }
     }
 
