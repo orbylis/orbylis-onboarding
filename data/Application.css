@@ -125,19 +125,19 @@ image.logo {
     background-position: 50%;
     background-size: 100%, cover, 100%;
     border: 1px solid var(--chromatic-black);
-    border-radius: 0.75rem;
-    box-shadow:
+    border-radius: var(--control-radius, 0.75rem);
+    box-shadow: var(--float-shadow,
         0 3px 12px -3px color-mix(in srgb, hsl(from var(--chromatic-black) h 30 50) 50%, transparent),
         0 1px 2px color-mix(in srgb, hsl(from var(--chromatic-black) h 10 l) 30%, transparent),
         0 2px 2px color-mix(in srgb, hsl(from var(--chromatic-black) h 10 calc(l * 0.33)) 10%, transparent),
         inset 0 -1px 0 0 color-mix(in srgb, var(--highlight-color) 20%, transparent),
         inset 0 1px 0 0 color-mix(in srgb, var(--highlight-color) 30%, transparent),
         inset 1px 0 0 0 color-mix(in srgb, var(--highlight-color) 7%, transparent),
-        inset -1px 0 0 0 color-mix(in srgb, var(--highlight-color) 7%, transparent);
+        inset -1px 0 0 0 color-mix(in srgb, var(--highlight-color) 7%, transparent));
     color: white;
-    -gtk-icon-shadow:
+    -gtk-icon-shadow: var(--flat-shadow,
         0 1px 1px color-mix(in srgb, hsl(from var(--accent-color) h 20 30) 50%, transparent),
-        0 2px 4px color-mix(in srgb, var(--chromatic-black) 50%, transparent);
+        0 2px 4px color-mix(in srgb, var(--chromatic-black) 50%, transparent));
     -gtk-icon-style: symbolic;
     min-height: 56px;
     min-width: 56px;
@@ -189,4 +189,18 @@ desktop-preview.tokyo.prefer-scheduled .preview-window .header {
 
 desktop-preview.tokyo.prefer-scheduled .preview-window .content {
     background: linear-gradient(120deg, #e1e2e7 40%, #1a1b26 41%);
+}
+
+/* Flat: the picture is square too, and nothing in it casts a shadow */
+desktop-preview.tokyo,
+desktop-preview.tokyo .card,
+desktop-preview.tokyo .shell {
+    border-radius: 0;
+    box-shadow: none;
+}
+
+desktop-preview.tokyo .preview-dock,
+desktop-preview.tokyo.prefer-dark .preview-dock {
+    border-radius: 0;
+    box-shadow: none;
 }
