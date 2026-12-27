@@ -149,3 +149,44 @@ image.logo {
         --chromatic-black: hsl(from var(--accent-color) h 5 15);
     }
 }
+
+/* Tokyo: solid, square, in Tokyo Night's colors by night and their day version by day */
+desktop-preview.tokyo .preview-window,
+desktop-preview.tokyo .preview-window .sidebar,
+desktop-preview.tokyo .preview-window .header,
+desktop-preview.tokyo .preview-window .content,
+desktop-preview.tokyo .preview-dock {
+    border-radius: 0;
+}
+
+desktop-preview.tokyo .preview-window .sidebar,
+desktop-preview.tokyo .preview-window .header,
+desktop-preview.tokyo .preview-dock {
+    background: #d0d5e3;
+}
+
+desktop-preview.tokyo .preview-window .content {
+    background: #e1e2e7;
+}
+
+desktop-preview.tokyo.prefer-dark .preview-window .sidebar,
+desktop-preview.tokyo.prefer-dark .preview-window .header,
+desktop-preview.tokyo.prefer-dark .preview-dock {
+    background: #16161e;
+}
+
+desktop-preview.tokyo.prefer-dark .preview-window .content {
+    background: #1a1b26;
+}
+
+desktop-preview.tokyo .preview-window {
+    box-shadow: 0 0 0 2px var(--accent-color);
+}
+
+desktop-preview.tokyo.prefer-scheduled .preview-window .header {
+    background: linear-gradient(120deg, #d0d5e3 55%, #16161e 56%);
+}
+
+desktop-preview.tokyo.prefer-scheduled .preview-window .content {
+    background: linear-gradient(120deg, #e1e2e7 40%, #1a1b26 41%);
+}

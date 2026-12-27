@@ -133,6 +133,9 @@ public class Onboarding.StyleView : AbstractOnboardingView {
             theme_box.add_css_class ("linked");
             theme_box.append (create_theme_button ("watson", "Watson"));
             theme_box.append (create_theme_button ("stained-glass", _("Stained Glass")));
+            if (offers_theme (interface_settings, "tokyo")) {
+                theme_box.append (create_theme_button ("tokyo", _("Tokyo")));
+            }
             theme_box.insert_action_group ("theme", theme_actions);
             theme_box.update_property_value ({LABEL}, {_("Theme")});
             custom_bin.append (theme_box);
@@ -150,44 +153,18 @@ public class Onboarding.StyleView : AbstractOnboardingView {
 
         var background_settings = new Settings ("org.gnome.desktop.background");
 
-        var background_uri = background_settings.get_string ("picture-uri");
-        var file = File.new_for_uri (background_uri);
-        if (file.query_exists ()) {
-            var background_provider = new Gtk.CssProvider ();
-            background_provider.load_from_string (
-                """
-                desktop-preview {
-                    background-image: url("%s");
-                }
-
-                desktop-preview.prefer-dark {
-                    background-image:
-                        linear-gradient(
-                            to bottom,
-                            color-mix(in srgb, black 45%%, transparent),
-                            color-mix(in srgb, black 45%%, transparent)
-                        ),
-                        url("%s");
-                }
-
-                desktop-preview.prefer-scheduled {
-                    background-image:
-                        linear-gradient(
-                            120deg,
-                            transparent 50%%,
-                            color-mix(in srgb, black 45%%, transparent) 51%%
-                        ),
-                        url("%s");
-                }
-                """.printf (background_uri, background_uri, background_uri)
-            );
-
-            Gtk.StyleContext.add_provider_for_display (
-                Gdk.Display.get_default (),
-                background_provider,
-                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
-            );
-        }
+        // A theme brings its own wallpaper, so the cards follow the picture
+        var background_provider = new Gtk.CssProvider ();
+        Gtk.StyleContext.add_provider_for_display (
+            Gdk.Display.get_default (),
+            background_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION
+        );
+        ulong background_handler = background_settings.changed["picture-uri"].connect (() => {
+            show_background (background_provider, background_settings.get_string ("picture-uri"));
+        });
+        destroy.connect (() => background_settings.disconnect (background_handler));
+        show_background (background_provider, background_settings.get_string ("picture-uri"));
 
         var settings = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
 
@@ -215,6 +192,49 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         });
     }
 
+    // Whether the settings daemon offers a theme: an older one knows fewer
+    private static bool offers_theme (GLib.Settings settings, string theme) {
+        var range = settings.settings_schema.get_key ("theme").get_range ();
+        string kind;
+        Variant values;
+        range.get ("(sv)", out kind, out values);
+        return kind == "enum" && theme in values.get_strv ();
+    }
+
+    private static void show_background (Gtk.CssProvider background_provider, string background_uri) {
+        if (!File.new_for_uri (background_uri).query_exists ()) {
+            return;
+        }
+
+        background_provider.load_from_string (
+            """
+            desktop-preview {
+                background-image: url("%s");
+            }
+
+            desktop-preview.prefer-dark {
+                background-image:
+                    linear-gradient(
+                        to bottom,
+                        color-mix(in srgb, black 45%%, transparent),
+                        color-mix(in srgb, black 45%%, transparent)
+                    ),
+                    url("%s");
+            }
+
+            desktop-preview.prefer-scheduled {
+                background-image:
+                    linear-gradient(
+                        120deg,
+                        transparent 50%%,
+                        color-mix(in srgb, black 45%%, transparent) 51%%
+                    ),
+                    url("%s");
+            }
+            """.printf (background_uri, background_uri, background_uri)
+        );
+    }
+
     private Gtk.ToggleButton create_theme_button (string theme, string name) {
         return new Gtk.ToggleButton.with_label (name) {
             action_name = "theme.theme",
@@ -229,6 +249,12 @@ public class Onboarding.StyleView : AbstractOnboardingView {
                 preview.add_css_class ("glass");
             } else {
                 preview.remove_css_class ("glass");
+            }
+
+            if (theme == "tokyo") {
+                preview.add_css_class ("tokyo");
+            } else {
+                preview.remove_css_class ("tokyo");
             }
         }
     }

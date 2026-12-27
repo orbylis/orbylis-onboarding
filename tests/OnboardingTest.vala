@@ -440,8 +440,15 @@ private void the_look_is_saved () {
     assert_true (themes[0].active);
     themes[1].clicked ();
     assert_cmpstr (interface_settings.get_string ("theme"), EQ, "stained-glass");
+    themes[2].clicked ();
+    assert_cmpstr (interface_settings.get_string ("theme"), EQ, "tokyo");
     themes[0].clicked ();
     assert_cmpstr (interface_settings.get_string ("theme"), EQ, "watson");
+
+    // The cards' picture follows a wallpaper set under them, as choosing a theme does
+    var background = new Settings ("org.gnome.desktop.background");
+    background.set_string ("picture-uri", "file:///nowhere.jpg");
+    background.reset ("picture-uri");
 
     // Teal goes by the stylesheet's name for it
     var teal = (Gtk.CheckButton) checks[4];
