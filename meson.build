@@ -26,12 +26,16 @@ adw_dep = dependency('libadwaita-1', version: '>= 1.4.0')
 m_dep = cc.find_library('m', required : false)
 pantheon_wayland_dep = dependency('pantheon-wayland-1')
 
+# Flat windows: pages that themes can turn to glass
+marble_dep = dependency('marble-9')
+
 dependencies = [
     gee_dep,
     json_dep,
     glib_dep,
     gobject_dep,
     granite_dep,
+    marble_dep,
     gtk_dep,
     posix_dep,
     adw_dep,

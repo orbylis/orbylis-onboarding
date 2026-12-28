@@ -119,6 +119,7 @@ public abstract class Onboarding.AbstractOnboardingView : Adw.NavigationPage {
         box.append (action_area);
 
         child = box;
+        Marble.Flat.page (box);
 
         update_property_value (
             {LABEL, DESCRIPTION},

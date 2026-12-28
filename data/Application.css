@@ -7,7 +7,8 @@ checkbutton header {
     margin-top: 0;
 }
 
-navigation-view-page {
+/* Inside the page's glass rather than around it, which would leave a clear strip at the window's edges */
+navigation-view-page > .glass-pane {
     padding: 1em;
     padding-top: 2em;
 }
