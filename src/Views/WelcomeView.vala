@@ -23,7 +23,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
                 _bug_url = Environment.get_os_info (GLib.OsInfoKey.BUG_REPORT_URL);
 
                 if (_bug_url == null) {
-                    _bug_url = "https://github.com/oculus-desktop/os-image/issues";
+                    _bug_url = "https://github.com/orbylis/issues/issues";
                 }
             }
 
@@ -38,7 +38,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
                 _documentation_url = Environment.get_os_info (GLib.OsInfoKey.DOCUMENTATION_URL);
 
                 if (_documentation_url == null) {
-                    _documentation_url = "https://oculusdesktop.com/basics";
+                    _documentation_url = "https://orbylis.org/basics";
                 }
             }
 
@@ -53,7 +53,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
                 _website_url = Environment.get_os_info (GLib.OsInfoKey.HOME_URL);
 
                 if (_website_url == null) {
-                    _website_url = "https://oculusdesktop.com";
+                    _website_url = "https://orbylis.org";
                 }
             }
 
@@ -69,7 +69,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
                 _support_url = Environment.get_os_info (GLib.OsInfoKey.SUPPORT_URL);
 
                 if (_support_url == null) {
-                    _support_url = "https://oculusdesktop.com/help";
+                    _support_url = "https://orbylis.org/help";
                 }
             }
 
@@ -100,7 +100,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
     construct {
         if (Gtk.IconTheme.get_for_display (Gdk.Display.get_default ()).has_icon (icon_name + "-symbolic")) {
             foreach (unowned var path in Environment.get_system_data_dirs ()) {
-                var file_path = Path.build_path (Path.DIR_SEPARATOR_S, path, "backgrounds", "oculus", "default.png");
+                var file_path = Path.build_path (Path.DIR_SEPARATOR_S, path, "backgrounds", "orbylis", "default.png");
                 var file = File.new_for_path (file_path);
 
                 if (file.query_exists ()) {
@@ -155,7 +155,7 @@ public class Onboarding.WelcomeView : AbstractOnboardingView {
         );
 
         var getinvolved_link = new LinkRow (
-            "https://oculusdesktop.com/get-involved",
+            "https://orbylis.org/get-involved",
             _("Get Involved"),
             "face-heart-symbolic",
             PINK

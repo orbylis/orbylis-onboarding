@@ -21,7 +21,7 @@ public class Onboarding.UpdatesView : AbstractOnboardingView {
         };
 
         var appcenter_box = new Granite.Box (HORIZONTAL, HALF);
-        appcenter_box.append (new Gtk.Image.from_icon_name ("com.oculusdesktop.software") { icon_size = LARGE });
+        appcenter_box.append (new Gtk.Image.from_icon_name ("org.orbylis.software") { icon_size = LARGE });
         appcenter_box.append (appcenter_label);
         appcenter_box.set_parent (appcenter_check);
 
@@ -33,17 +33,17 @@ public class Onboarding.UpdatesView : AbstractOnboardingView {
         };
 
         var system_box = new Granite.Box (HORIZONTAL, HALF);
-        system_box.append (new Gtk.Image.from_icon_name ("com.oculusdesktop.settings") { icon_size = LARGE });
+        system_box.append (new Gtk.Image.from_icon_name ("org.orbylis.settings") { icon_size = LARGE });
         system_box.append (system_label);
         system_box.set_parent (system_check);
 
         custom_bin.append (appcenter_check);
         custom_bin.append (system_check);
 
-        var appcenter_settings = new Settings ("io.elementary.appcenter.settings");
+        var appcenter_settings = new Settings ("org.orbylis.appcenter.settings");
         appcenter_settings.bind ("automatic-updates", appcenter_check, "active", DEFAULT);
 
-        var system_settings = new Settings ("io.elementary.settings-daemon.system-update");
+        var system_settings = new Settings ("org.orbylis.settings-daemon.system-update");
         system_settings.bind ("automatic-updates", system_check, "active", DEFAULT);
     }
 }

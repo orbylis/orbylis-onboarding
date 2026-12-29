@@ -107,7 +107,7 @@ public class Onboarding.HouseKeepingView : AbstractOnboardingView {
         custom_bin.append (screenshots_check);
         custom_bin.append (trash_check);
 
-        var housekeeping_settings = new Settings ("io.elementary.settings-daemon.housekeeping");
+        var housekeeping_settings = new Settings ("org.orbylis.settings-daemon.housekeeping");
         housekeeping_settings.bind ("cleanup-downloads-folder", download_check, "active", DEFAULT);
         housekeeping_settings.bind ("cleanup-screenshots-folder", screenshots_check, "active", DEFAULT);
         housekeeping_settings.bind ("cleanup-temp-folder", temp_check, "active", DEFAULT);

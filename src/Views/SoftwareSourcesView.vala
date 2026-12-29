@@ -1,21 +1,21 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /*
- * Oculus Desktop: Oculus Apps is the only Flatpak remote that ships enabled. This page lets the user opt in to the
- * optional sources (definitions in /usr/share/oculus/remotes/) and to the Extra Codecs app, which installs the
+ * Orbylis Desktop: Orbylis Apps is the only Flatpak remote that ships enabled. This page lets the user opt in to the
+ * optional sources (definitions in /usr/share/orbylis/remotes/) and to the Extra Codecs app, which installs the
  * patent-encumbered codecs from RPM Fusion. Each switch applies immediately, system-wide, through the flatpak command
  * (polkit asks for an administrator's password), and shows the real state of the system when the page opens.
  */
 public class Onboarding.SoftwareSourcesView : AbstractOnboardingView {
-    private const string REMOTES_DIR = "/usr/share/oculus/remotes";
+    private const string REMOTES_DIR = "/usr/share/orbylis/remotes";
     // Set by the tests to use definitions of their own
     public static string? remotes_override;
-    private const string OCULUS_REMOTE = "oculus";
-    private const string CODECS_APP = "com.oculusdesktop.ExtraCodecs";
-    private const string FILTER_PATH = "/usr/share/oculus/filters/in-image-apps.filter";
+    private const string ORBYLIS_REMOTE = "orbylis";
+    private const string CODECS_APP = "org.orbylis.ExtraCodecs";
+    private const string FILTER_PATH = "/usr/share/orbylis/filters/in-image-apps.filter";
 
     private Gee.ArrayList<SourceRow> rows;
     private Gtk.Label warning_label;
@@ -30,7 +30,7 @@ public class Onboarding.SoftwareSourcesView : AbstractOnboardingView {
     public SoftwareSourcesView () {
         Object (
             view_name: "software-sources",
-            description: _("Oculus Apps is always on. Add more app sources or codecs now, or change them later in Software."),
+            description: _("Orbylis Apps is always on. Add more app sources or codecs now, or change them later in Software."),
             icon_name: "system-software-install",
             title: _("Get More Software")
         );
@@ -41,7 +41,7 @@ public class Onboarding.SoftwareSourcesView : AbstractOnboardingView {
 
         var codecs_row = new SourceRow (
             "codecs",
-            "oculus-source-codecs",
+            "orbylis-source-codecs",
             _("Extra Codecs"),
             _("Play H.264 and H.265 video in every app. Downloaded from RPM Fusion to this device.")
         );
@@ -59,9 +59,9 @@ public class Onboarding.SoftwareSourcesView : AbstractOnboardingView {
         custom_bin.append (codecs_notice);
         rows.add (codecs_row);
 
-        add_remote_row ("fedora", "oculus-source-fedora", _("Fedora Flatpaks"), _("Apps built and signed by the Fedora Project."));
-        add_remote_row ("flathub", "oculus-source-flathub", _("Flathub"), _("The largest app catalog. Apps are published by their developers, and some are proprietary."));
-        add_remote_row ("flatpark", "oculus-source-flatpark", _("FlatPark"), _("Community catalog of vendor apps such as Chrome and Visual Studio Code, downloaded from the vendor's servers."));
+        add_remote_row ("fedora", "orbylis-source-fedora", _("Fedora Flatpaks"), _("Apps built and signed by the Fedora Project."));
+        add_remote_row ("flathub", "orbylis-source-flathub", _("Flathub"), _("The largest app catalog. Apps are published by their developers, and some are proprietary."));
+        add_remote_row ("flatpark", "orbylis-source-flatpark", _("FlatPark"), _("Community catalog of vendor apps such as Chrome and Visual Studio Code, downloaded from the vendor's servers."));
 
         warning_label = new Gtk.Label (
             _("Apps from Flathub and FlatPark aren't reviewed or supported by %s. Many are proprietary, and most FlatPark apps are listed without their developer's approval. Software shows where each app comes from.").printf (Utils.os_name)
@@ -152,13 +152,13 @@ public class Onboarding.SoftwareSourcesView : AbstractOnboardingView {
         var steps = new Gee.ArrayList<string> ();
         if (row.id == "codecs") {
             if (on) {
-                steps.add (string.joinv ("\n", { "install", "--system", "--noninteractive", "-y", OCULUS_REMOTE, CODECS_APP }));
+                steps.add (string.joinv ("\n", { "install", "--system", "--noninteractive", "-y", ORBYLIS_REMOTE, CODECS_APP }));
             } else {
                 steps.add (string.joinv ("\n", { "uninstall", "--system", "--noninteractive", "-y", CODECS_APP }));
             }
         } else if (on) {
             // Same rules as System Settings → Applications → Software Sources: Fedora, Flathub and FlatPark (filtered) hide
-            // the apps the image ships as RPMs, and when an app is in several sources Oculus wins, then Fedora, Flathub, FlatPark
+            // the apps the image ships as RPMs, and when an app is in several sources Orbylis wins, then Fedora, Flathub, FlatPark
             string[] options = { "--system", "--prio=%d".printf (priority (row.id)) };
             if (FileUtils.test (FILTER_PATH, FileTest.EXISTS)) {
                 options += "--filter=%s".printf (FILTER_PATH);

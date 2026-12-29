@@ -1,10 +1,10 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /*
- * Oculus Desktop: offer dictation (Myna). Turning the switch on downloads the speech models and starts the Myna user
+ * Orbylis Desktop: offer dictation (Myna). Turning the switch on downloads the speech models and starts the Myna user
  * services, the same steps as System Settings → Keyboard → Dictation. Speech is recognised on this computer.
  * Offered once to every account, including ones that finished onboarding before dictation existed.
  */
@@ -22,7 +22,7 @@ public class Onboarding.DictationView : AbstractOnboardingView {
     public static bool available () {
         var source = GLib.SettingsSchemaSource.get_default ();
         if (source == null || source.lookup (SCHEMA, true) == null
-            || Environment.find_program_in_path ("oculus-myna-models") == null) {
+            || Environment.find_program_in_path ("orbylis-myna-models") == null) {
             return false;
         }
 
@@ -113,7 +113,7 @@ public class Onboarding.DictationView : AbstractOnboardingView {
         show_status (_("Checking the speech models…"));
         try {
             string? output;
-            var check = new Subprocess (STDOUT_PIPE | STDERR_SILENCE, "oculus-myna-models", "status");
+            var check = new Subprocess (STDOUT_PIPE | STDERR_SILENCE, "orbylis-myna-models", "status");
             yield check.communicate_utf8_async (null, null, out output, null);
             if (!Json.from_string (output ?? "{}").get_object ().get_boolean_member ("complete")) {
                 yield download ();
@@ -150,7 +150,7 @@ public class Onboarding.DictationView : AbstractOnboardingView {
         progress.visible = true;
 
         metered_megabytes = 0;
-        var process = new Subprocess (STDOUT_PIPE | STDERR_SILENCE, "oculus-myna-models", "install");
+        var process = new Subprocess (STDOUT_PIPE | STDERR_SILENCE, "orbylis-myna-models", "install");
         var reader = new DataInputStream (process.get_stdout_pipe ());
         string? failure = null;
         string? line;
@@ -167,7 +167,7 @@ public class Onboarding.DictationView : AbstractOnboardingView {
                     failure = object.get_string_member ("error");
                 }
             } catch (Error e) {
-                debug ("Unreadable line from oculus-myna-models: %s", line);
+                debug ("Unreadable line from orbylis-myna-models: %s", line);
             }
         }
         yield process.wait_async ();

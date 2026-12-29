@@ -1,15 +1,15 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /*
- * Oculus Desktop: opt in to Tailscale. Turning the switch on starts the Tailscale service (an administrator
+ * Orbylis Desktop: opt in to Tailscale. Turning the switch on starts the Tailscale service (an administrator
  * authenticates through pkexec), then signs in: the sign-in page opens in the browser and this page waits until the
  * device has joined the tailnet. Everything else (exit nodes, MagicDNS, sending files) lives in Settings → Network.
  */
 public class Onboarding.TailscaleView : AbstractOnboardingView {
-    private const string HELPER = "/usr/libexec/oculus-tailscale";
+    private const string HELPER = "/usr/libexec/orbylis-tailscale";
     // Set by the tests to run a stand-in
     public static string? helper_override;
 
@@ -33,13 +33,13 @@ public class Onboarding.TailscaleView : AbstractOnboardingView {
         Object (
             view_name: "tailscale",
             description: _("Connect your devices over a private network. Share files between them, reach them by name from anywhere, and use another device as an exit node. You can change this later in System Settings."),
-            icon_name: "com.oculusdesktop.tailscale",
+            icon_name: "org.orbylis.tailscale",
             title: _("Use Tailscale")
         );
     }
 
     construct {
-        var image = new Gtk.Image.from_icon_name ("com.oculusdesktop.tailscale") {
+        var image = new Gtk.Image.from_icon_name ("org.orbylis.tailscale") {
             icon_size = Gtk.IconSize.LARGE
         };
 
@@ -119,7 +119,7 @@ public class Onboarding.TailscaleView : AbstractOnboardingView {
         try {
             service = yield DBusProxy.create_for_bus (
                 BusType.SESSION, DBusProxyFlags.NONE, null,
-                "com.oculusdesktop.tailscale", "/com/oculusdesktop/Tailscale1", "com.oculusdesktop.Tailscale1"
+                "org.orbylis.tailscale", "/org/orbylis/Tailscale1", "org.orbylis.Tailscale1"
             );
             service.g_properties_changed.connect (() => update ());
         } catch (Error e) {
@@ -243,7 +243,7 @@ public class Onboarding.TailscaleView : AbstractOnboardingView {
                 // 126 and 127: the authentication prompt was dismissed
                 var code = process.get_exit_status ();
                 if (code != 126 && code != 127) {
-                    warning ("oculus-tailscale %s failed: %s", verb, stderr_text ?? "");
+                    warning ("orbylis-tailscale %s failed: %s", verb, stderr_text ?? "");
                     show_error (_("Couldn't change Tailscale. Try again from System Settings → Network."));
                 }
                 return false;

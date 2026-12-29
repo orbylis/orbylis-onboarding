@@ -121,7 +121,7 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         custom_bin.child_spacing = DOUBLE;
 
         // Absent with an older settings daemon, which then has nothing to choose
-        var interface_settings = new GLib.Settings ("io.elementary.settings-daemon.interface");
+        var interface_settings = new GLib.Settings ("org.orbylis.settings-daemon.interface");
         if (interface_settings.settings_schema.has_key ("theme")) {
             var theme_actions = new SimpleActionGroup ();
             theme_actions.add_action (interface_settings.create_action ("theme"));
@@ -166,7 +166,7 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         destroy.connect (() => background_settings.disconnect (background_handler));
         show_background (background_provider, background_settings.get_string ("picture-uri"));
 
-        var settings = new GLib.Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+        var settings = new GLib.Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
 
         if (settings.get_string ("prefer-dark-schedule") == "sunset-to-sunrise") {
             prefer_scheduled_radio.active = true;
@@ -320,7 +320,7 @@ public class Onboarding.StyleView : AbstractOnboardingView {
         }
 
         static construct {
-            var interface_settings = new GLib.Settings ("io.elementary.settings-daemon.interface");
+            var interface_settings = new GLib.Settings ("org.orbylis.settings-daemon.interface");
             action_group = new SimpleActionGroup ();
             action_group.add_action (interface_settings.create_action ("accent-color"));
         }

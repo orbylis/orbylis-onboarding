@@ -1,11 +1,11 @@
-# Swedish translations for io.elementary.onboarding package.
-# Copyright (C) 2019 THE io.elementary.onboarding'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the io.elementary.onboarding package.
+# Swedish translations for org.orbylis.onboarding package.
+# Copyright (C) 2019 THE org.orbylis.onboarding'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the org.orbylis.onboarding package.
 # Automatically generated, 2019.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: io.elementary.onboarding\n"
+"Project-Id-Version: org.orbylis.onboarding\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-05 20:49+0000\n"
 "PO-Revision-Date: 2026-02-08 15:55+0000\n"

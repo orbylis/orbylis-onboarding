@@ -6,7 +6,7 @@
     <value nick='stained-glass' value='1'/>
     <value nick='tokyo' value='2'/>
   </enum>
-  <schema path="/io/elementary/settings-daemon/housekeeping/" id="io.elementary.settings-daemon.housekeeping">
+  <schema path="/org/orbylis/settings-daemon/housekeeping/" id="org.orbylis.settings-daemon.housekeeping">
     <key name="cleanup-downloads-folder" type="b"><default>false</default></key>
     <key name="cleanup-screenshots-folder" type="b"><default>false</default></key>
     <key name="cleanup-temp-folder" type="b"><default>false</default></key>
@@ -16,18 +16,18 @@
   <schema path="/org/gnome/settings-daemon/plugins/color/" id="org.gnome.settings-daemon.plugins.color">
     <key name="night-light-enabled" type="b"><default>false</default></key>
   </schema>
-  <schema path="/io/elementary/settings-daemon/prefers-color-scheme/" id="io.elementary.settings-daemon.prefers-color-scheme">
+  <schema path="/org/orbylis/settings-daemon/prefers-color-scheme/" id="org.orbylis.settings-daemon.prefers-color-scheme">
     <key name="color-scheme" type="s"><default>'no-preference'</default></key>
     <key name="prefer-dark-schedule" type="s"><default>'disabled'</default></key>
   </schema>
-  <schema path="/io/elementary/settings-daemon/interface/" id="io.elementary.settings-daemon.interface">
+  <schema path="/org/orbylis/settings-daemon/interface/" id="org.orbylis.settings-daemon.interface">
     <key name="accent-color" type="s"><default>'auto'</default></key>
     <key name="theme" enum="DesktopTheme"><default>'watson'</default></key>
   </schema>
-  <schema path="/io/elementary/appcenter/settings/" id="io.elementary.appcenter.settings">
+  <schema path="/org/orbylis/appcenter/settings/" id="org.orbylis.appcenter.settings">
     <key name="automatic-updates" type="b"><default>false</default></key>
   </schema>
-  <schema path="/io/elementary/settings-daemon/system-update/" id="io.elementary.settings-daemon.system-update">
+  <schema path="/org/orbylis/settings-daemon/system-update/" id="org.orbylis.settings-daemon.system-update">
     <key name="automatic-updates" type="b"><default>false</default></key>
   </schema>
   <schema path="/com/canonical/Myna/Dictation/" id="com.canonical.Myna.Dictation">

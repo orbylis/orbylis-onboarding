@@ -20,12 +20,12 @@ msgstr ""
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Weblate 4.4.2\n"
 
-#: data/io.elementary.onboarding.desktop.in:2
+#: data/org.orbylis.onboarding.desktop.in:2
 #: data/onboarding.metainfo.xml.in:11
 msgid "Welcome"
 msgstr "مرحباً"
 
-#: data/io.elementary.onboarding.desktop.in:3
+#: data/org.orbylis.onboarding.desktop.in:3
 #: data/onboarding.metainfo.xml.in:12
 msgid "Change common settings on first-run"
 msgstr "تغيير الإعدادات الشائعة عند التشغيل لأول مرة"
@@ -69,8 +69,8 @@ msgstr ""
 #~ msgid "Fix errors when pressing the Skip button"
 #~ msgstr "إصلاح بعض المشاكل عند الضغط على زر \"تخط الكل\""
 
-#~ msgid "io.elementary.onboarding"
-#~ msgstr "io.elementary.onboarding"
+#~ msgid "org.orbylis.onboarding"
+#~ msgstr "org.orbylis.onboarding"
 
 #~ msgid "system-os-installer"
 #~ msgstr "system-os-installer"

@@ -1,59 +1,59 @@
-* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-12
+* Mon Dec 28 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-12
 - feat: see-through flat pages under Stained Glass, with Marble
 
-* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-11
+* Sun Dec 27 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-11
 - fix: Tokyo is flat, with no bevels or shadows on its controls
 - feat: Tokyo in the theme picker
 
-* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-10
+* Sun Dec 27 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-10
 - feat: choose Watson or Stained Glass in the welcome setup
 
-* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-9
+* Sat Dec 26 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-9
 - test: give each onboarding case fresh state with a fixture
 
-* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-8
+* Fri Dec 25 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-8
 - ci: release from a green main
 - test: cover the setup pages; run tests in CI
 
-* Tue Dec 22 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-7
+* Tue Dec 22 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-7
 - Offer dictation once, to new and existing accounts, with a metered-connection prompt
 
-* Sun Dec 13 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+* Sun Dec 13 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-5
 - Offer to set up PIN sign-in, also to accounts that finished onboarding before
 
-* Mon Dec 07 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+* Mon Dec 07 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-4
 - Cancelling the password prompt for a software source no longer reports a network problem
 
-* Mon Dec 07 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+* Mon Dec 07 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-3
 - Tailscale icon
 
-* Sun Dec 06 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+* Sun Dec 06 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-2
 - Use Tailscale onboarding page
 
-* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
-- Oculus Desktop 27.0: version and tag 27.0-2 (upstream base 8.1.0); app IDs are com.oculusdesktop.*
+* Sat Dec 05 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-2
+- Orbylis Desktop 27.0: version and tag 27.0-2 (upstream base 8.1.0); app IDs are org.orbylis.*
 
-* Sat Dec 05 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-8
-- Require oculus-settings-daemon (onboarding binds its housekeeping, system-update and interface schemas)
+* Sat Dec 05 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-8
+- Require orbylis-settings-daemon (onboarding binds its housekeeping, system-update and interface schemas)
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-7
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-7
 - Ship the upstream license text with the package
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-6
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-6
 - AppStream metadata: drop the stock screenshots that still show elementary OS or an empty state
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-5
-- AppStream metadata: serve screenshots from the Oculus repository and drop upstream issue links from release notes
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-5
+- AppStream metadata: serve screenshots from the Orbylis repository and drop upstream issue links from release notes
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-4
-- AppStream metadata: developer is the Oculus Desktop Project, crediting upstream work by elementary, Inc.
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-4
+- AppStream metadata: developer is the Orbylis Desktop Project, crediting upstream work by elementary, Inc.
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-3
-- AppStream metadata: drop elementary.io donation/translate/contact links; point homepage, help and bug tracker at Oculus Desktop
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-3
+- AppStream metadata: drop elementary.io donation/translate/contact links; point homepage, help and bug tracker at Orbylis Desktop
 
-* Fri Dec 04 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-2
-- Tag 8.1.0-oculus.2: links default to oculusdesktop.com, "Get Involved" without Sponsor, no elementary.io links
+* Fri Dec 04 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-2
+- Tag 8.1.0-orbylis.2: links default to orbylis.org, "Get Involved" without Sponsor, no elementary.io links
 
-* Thu Dec 03 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 8.1.0-1
+* Thu Dec 03 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 8.1.0-1
 - Initial package from tag 8.1.0
 

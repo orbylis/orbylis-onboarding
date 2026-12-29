@@ -5,7 +5,7 @@
 
 public class Onboarding.App : Gtk.Application {
     construct {
-        application_id = "com.oculusdesktop.onboarding";
+        application_id = "org.orbylis.onboarding";
         flags = ApplicationFlags.FLAGS_NONE;
         Intl.setlocale (LocaleCategory.ALL, "");
         Intl.bindtextdomain (Onboarding.GETTEXT_PACKAGE, Onboarding.LOCALEDIR);

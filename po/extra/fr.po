@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
 "X-Generator: Weblate 5.9.2\n"
 
-#: data/io.elementary.onboarding.desktop.in:2
+#: data/org.orbylis.onboarding.desktop.in:2
 #: data/onboarding.metainfo.xml.in:11
 msgid "Welcome"
 msgstr "Bienvenue"
 
-#: data/io.elementary.onboarding.desktop.in:3
+#: data/org.orbylis.onboarding.desktop.in:3
 #: data/onboarding.metainfo.xml.in:12
 msgid "Change common settings on first-run"
 msgstr "Personnaliser les paramètres lors de la première utilisation"
@@ -115,8 +115,8 @@ msgstr ""
 #~ msgid "Fix errors when pressing the Skip button"
 #~ msgstr "Correction d'erreurs lors de l'appui sur le bouton Passer"
 
-#~ msgid "io.elementary.onboarding"
-#~ msgstr "io.elementary.onboarding"
+#~ msgid "org.orbylis.onboarding"
+#~ msgstr "org.orbylis.onboarding"
 
 #~ msgid "system-os-installer"
 #~ msgstr "system-os-installer"

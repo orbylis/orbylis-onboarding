@@ -1,5 +1,5 @@
 project(
-    'com.oculusdesktop.onboarding',
+    'org.orbylis.onboarding',
     'vala', 'c',
     version: '27.0',
     meson_version: '>= 0.57'

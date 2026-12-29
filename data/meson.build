@@ -37,7 +37,7 @@ install_data(
 )
 
 install_data(
-    'com.oculusdesktop.onboarding.gschema.xml',
+    'org.orbylis.onboarding.gschema.xml',
     install_dir: join_paths(get_option('datadir'), 'glib-2.0', 'schemas')
 )
 

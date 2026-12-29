@@ -1,15 +1,15 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
- * SPDX-FileCopyrightText: 2026 Oculus Desktop Project
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop Project
  */
 
 /*
- * Oculus Desktop: offer PIN sign-in, on computers with a TPM, to accounts that have no PIN yet, and ask for it to be set
- * up again after a password change. The PIN is set up by the oculus-pin service (see oculus-desktop/oculus-keyring);
+ * Orbylis Desktop: offer PIN sign-in, on computers with a TPM, to accounts that have no PIN yet, and ask for it to be set
+ * up again after a password change. The PIN is set up by the orbylis-pin service (see orbylis/orbylis-keyring);
  * System Settings → User Accounts changes or removes it.
  */
 public class Onboarding.PinView : AbstractOnboardingView {
-    private const string SOCKET_PATH = "/run/oculus-pin.sock";
+    private const string SOCKET_PATH = "/run/orbylis-pin.sock";
     // Set by the tests to reach a stand-in
     public static string? socket_override;
 

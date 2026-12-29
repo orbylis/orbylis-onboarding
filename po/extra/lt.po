@@ -21,12 +21,12 @@ msgstr ""
 "1 : 2);\n"
 "X-Generator: Weblate 3.6.1\n"
 
-#: data/io.elementary.onboarding.desktop.in:2
+#: data/org.orbylis.onboarding.desktop.in:2
 #: data/onboarding.metainfo.xml.in:11
 msgid "Welcome"
 msgstr "Sveiki"
 
-#: data/io.elementary.onboarding.desktop.in:3
+#: data/org.orbylis.onboarding.desktop.in:3
 #: data/onboarding.metainfo.xml.in:12
 msgid "Change common settings on first-run"
 msgstr "Keisti bendrus nustatymus pirmojo paleidimo metu"

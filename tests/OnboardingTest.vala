@@ -14,14 +14,14 @@ private const string[] STATE = {
 };
 
 private const string[] SCHEMAS = {
-    "io.elementary.settings-daemon.housekeeping",
+    "org.orbylis.settings-daemon.housekeeping",
     "org.gnome.settings-daemon.plugins.color",
-    "io.elementary.settings-daemon.prefers-color-scheme",
-    "io.elementary.settings-daemon.interface",
-    "io.elementary.appcenter.settings",
-    "io.elementary.settings-daemon.system-update",
+    "org.orbylis.settings-daemon.prefers-color-scheme",
+    "org.orbylis.settings-daemon.interface",
+    "org.orbylis.appcenter.settings",
+    "org.orbylis.settings-daemon.system-update",
     "com.canonical.Myna.Dictation",
-    "io.elementary.onboarding",
+    "org.orbylis.onboarding",
 };
 
 private void program (string name, string script) {
@@ -197,7 +197,7 @@ private void not_now_forgets_the_old_pin () {
 
 private void software_sources_follow_flatpak () {
     forget ("flatpak.log");
-    put ("flatpak.remotes", "oculus\tsystem\nflathub\tsystem\nfedora\tsystem,disabled\n");
+    put ("flatpak.remotes", "orbylis\tsystem\nflathub\tsystem\nfedora\tsystem,disabled\n");
     forget ("codecs");
     var page = new Onboarding.SoftwareSourcesView ();
     var rows = switches (page);
@@ -216,7 +216,7 @@ private void software_sources_follow_flatpak () {
     assert_false (shows (page, "aren't reviewed or supported"));
 
     rows[0].active = true;
-    wait_for (() => "install --system --noninteractive -y oculus com.oculusdesktop.ExtraCodecs"
+    wait_for (() => "install --system --noninteractive -y orbylis org.orbylis.ExtraCodecs"
         in get_text ("flatpak.log") && rows[0].sensitive);
 
     // A refused password puts the switch back and says why
@@ -272,7 +272,7 @@ private void dictation_is_not_offered_when_already_on () {
     put ("systemctl.enabled", "disabled");
 }
 
-[DBus (name = "com.oculusdesktop.Tailscale1")]
+[DBus (name = "org.orbylis.Tailscale1")]
 public class FakeTailscale : Object {
     public string state { owned get { return current; } }
     [DBus (name = "AuthURL")]
@@ -296,8 +296,8 @@ public class FakeTailscale : Object {
         changed.add ("{sv}", "State", new Variant.string (state));
         try {
             bus.emit_signal (
-                null, "/com/oculusdesktop/Tailscale1", "org.freedesktop.DBus.Properties", "PropertiesChanged",
-                new Variant ("(sa{sv}as)", "com.oculusdesktop.Tailscale1", changed, null)
+                null, "/org/orbylis/Tailscale1", "org.freedesktop.DBus.Properties", "PropertiesChanged",
+                new Variant ("(sa{sv}as)", "org.orbylis.Tailscale1", changed, null)
             );
         } catch (Error e) {
             error ("%s", e.message);
@@ -315,8 +315,8 @@ private DBusConnection start_tailscale () {
         );
         tailscale = new FakeTailscale ();
         tailscale.bus = bus;
-        bus.register_object ("/com/oculusdesktop/Tailscale1", tailscale);
-        Bus.own_name_on_connection (bus, "com.oculusdesktop.tailscale", BusNameOwnerFlags.NONE);
+        bus.register_object ("/org/orbylis/Tailscale1", tailscale);
+        Bus.own_name_on_connection (bus, "org.orbylis.tailscale", BusNameOwnerFlags.NONE);
         settle ();
         return bus;
     } catch (Error e) {
@@ -391,7 +391,7 @@ private void tailscale_switch_returns_when_it_cannot_change () {
 }
 
 private void preferences_are_saved_as_they_are_chosen () {
-    var housekeeping = new Settings ("io.elementary.settings-daemon.housekeeping");
+    var housekeeping = new Settings ("org.orbylis.settings-daemon.housekeeping");
     housekeeping.set_uint ("old-files-age", 14);
     var page = new Onboarding.HouseKeepingView ();
     assert_true ("after 14 days" in page.description);
@@ -409,12 +409,12 @@ private void preferences_are_saved_as_they_are_chosen () {
     var updates = new Onboarding.UpdatesView ();
     var update_checks = all (updates, typeof (Gtk.CheckButton));
     ((Gtk.CheckButton) update_checks[1]).active = true;
-    assert_true (new Settings ("io.elementary.settings-daemon.system-update").get_boolean ("automatic-updates"));
-    assert_false (new Settings ("io.elementary.appcenter.settings").get_boolean ("automatic-updates"));
+    assert_true (new Settings ("org.orbylis.settings-daemon.system-update").get_boolean ("automatic-updates"));
+    assert_false (new Settings ("org.orbylis.appcenter.settings").get_boolean ("automatic-updates"));
 }
 
 private void the_look_is_saved () {
-    var settings = new Settings ("io.elementary.settings-daemon.prefers-color-scheme");
+    var settings = new Settings ("org.orbylis.settings-daemon.prefers-color-scheme");
     settings.set_string ("color-scheme", "prefer-dark");
     var page = new Onboarding.StyleView ();
     var checks = all (page, typeof (Gtk.CheckButton));
@@ -436,7 +436,7 @@ private void the_look_is_saved () {
             themes += button;
         }
     }
-    var interface_settings = new Settings ("io.elementary.settings-daemon.interface");
+    var interface_settings = new Settings ("org.orbylis.settings-daemon.interface");
     assert_true (themes[0].active);
     themes[1].clicked ();
     assert_cmpstr (interface_settings.get_string ("theme"), EQ, "stained-glass");
@@ -594,7 +594,7 @@ info) test -e "$HOME/codecs" ;;
 *) if [ -e "$HOME/flatpak.fail" ]; then cat "$HOME/flatpak.fail" >&2; exit 1; fi ;;
 esac
 """);
-    program ("oculus-myna-models", """case "$1" in
+    program ("orbylis-myna-models", """case "$1" in
 status) cat "$HOME/myna.status" ;;
 install) cat "$HOME/myna.install"; exit "$(cat "$HOME/myna.code")" ;;
 esac
@@ -607,7 +607,7 @@ echo "$@" >> "$HOME/pkexec.log"
 exit "$(cat "$HOME/pkexec.code")"
 """);
     program ("tailscale", "exit 0\n");
-    program ("com.oculusdesktop.software", "exit 0\n");
+    program ("org.orbylis.software", "exit 0\n");
     program ("browser", "echo \"$1\" >> \"$HOME/opened\"\n");
     // Links open in the stand-in browser, never in a real one
     put ("data/applications/test-browser.desktop",
@@ -631,7 +631,7 @@ exit "$(cat "$HOME/pkexec.code")"
     start_pin_service (Onboarding.PinView.socket_override);
     Granite.init ();
     try {
-        app = new Gtk.Application ("com.oculusdesktop.onboarding.test", ApplicationFlags.NON_UNIQUE);
+        app = new Gtk.Application ("org.orbylis.onboarding.test", ApplicationFlags.NON_UNIQUE);
         app.register ();
     } catch (Error e) {
         error ("%s", e.message);

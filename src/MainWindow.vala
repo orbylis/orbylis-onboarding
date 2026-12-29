@@ -28,14 +28,14 @@ public class Onboarding.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exte
     public MainWindow () {
         Object (
             deletable: false,
-            icon_name: "com.oculusdesktop.onboarding",
+            icon_name: "org.orbylis.onboarding",
             title: _("Set up %s").printf (Utils.os_name)
         );
     }
 
     static construct {
         pages = new ListStore (typeof (Adw.NavigationPage));
-        settings = new GLib.Settings ("io.elementary.onboarding");
+        settings = new GLib.Settings ("org.orbylis.onboarding");
     }
 
     construct {
@@ -53,7 +53,7 @@ public class Onboarding.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exte
 
         // Always show Early Access view on pre-release builds
         var early_access = false;
-        // Oculus pre-release images set VARIANT_ID=prerelease in /etc/os-release
+        // Orbylis pre-release images set VARIANT_ID=prerelease in /etc/os-release
         if (Environment.get_os_info ("VARIANT_ID") == "prerelease") {
             early_access = true;
         }
@@ -69,7 +69,7 @@ public class Onboarding.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exte
             pages.append (early_access_view);
         }
 
-        // Oculus Desktop: opt-in PIN sign-in. New to accounts that finished onboarding earlier, too, and asked about again
+        // Orbylis Desktop: opt-in PIN sign-in. New to accounts that finished onboarding earlier, too, and asked about again
         // after a password change
         PinView? stale_pin_view = null;
         var pin_state = guest_session ? PinView.State.NOTHING_TO_DO : PinView.get_state ();
@@ -103,24 +103,24 @@ public class Onboarding.MainWindow : Gtk.ApplicationWindow, PantheonWayland.Exte
             pages.append (onlineaccounts_view);
         }
 
-        if (Environment.find_program_in_path ("com.oculusdesktop.software") != null) {
+        if (Environment.find_program_in_path ("org.orbylis.software") != null) {
             if (!("appcenter" in viewed)) {
                 var appcenter_view = new AppCenterView ();
                 pages.append (appcenter_view);
             }
 
-            // Oculus Desktop: opt-in extra app sources and codecs (the Oculus remote is the only default)
+            // Orbylis Desktop: opt-in extra app sources and codecs (the Orbylis remote is the only default)
             if (!("software-sources" in viewed) && !guest_session && SoftwareSourcesView.available ()) {
                 pages.append (new SoftwareSourcesView ());
             }
         }
 
-        // Oculus Desktop: opt-in Tailscale
+        // Orbylis Desktop: opt-in Tailscale
         if (!("tailscale" in viewed || guest_session) && TailscaleView.available ()) {
             pages.append (new TailscaleView ());
         }
 
-        // Oculus Desktop: opt-in dictation. New to accounts that finished onboarding earlier, too
+        // Orbylis Desktop: opt-in dictation. New to accounts that finished onboarding earlier, too
         DictationView? dictation_view = null;
         if (!("dictation" in viewed || guest_session) && DictationView.available ()) {
             dictation_view = new DictationView ();

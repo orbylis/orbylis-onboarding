@@ -19,12 +19,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Weblate 4.4.2\n"
 
-#: data/io.elementary.onboarding.desktop.in:2
+#: data/org.orbylis.onboarding.desktop.in:2
 #: data/onboarding.metainfo.xml.in:11
 msgid "Welcome"
 msgstr "欢迎"
 
-#: data/io.elementary.onboarding.desktop.in:3
+#: data/org.orbylis.onboarding.desktop.in:3
 #: data/onboarding.metainfo.xml.in:12
 msgid "Change common settings on first-run"
 msgstr "在首次运行时配置常用设置"
@@ -80,8 +80,8 @@ msgstr ""
 #~ msgid "Fix errors when pressing the Skip button"
 #~ msgstr "修复点击“跳过”按钮时出错"
 
-#~ msgid "io.elementary.onboarding"
-#~ msgstr "io.elementary.onboarding"
+#~ msgid "org.orbylis.onboarding"
+#~ msgstr "org.orbylis.onboarding"
 
 #~ msgid "system-os-installer"
 #~ msgstr "system-os-installer"

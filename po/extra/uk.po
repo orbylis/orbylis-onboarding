@@ -20,12 +20,12 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 5.6.2\n"
 
-#: data/io.elementary.onboarding.desktop.in:2
+#: data/org.orbylis.onboarding.desktop.in:2
 #: data/onboarding.metainfo.xml.in:11
 msgid "Welcome"
 msgstr "Вітаємо"
 
-#: data/io.elementary.onboarding.desktop.in:3
+#: data/org.orbylis.onboarding.desktop.in:3
 #: data/onboarding.metainfo.xml.in:12
 msgid "Change common settings on first-run"
 msgstr "Налаштуйте загальні налаштування під час першого запуску"
@@ -111,5 +111,5 @@ msgstr ""
 #~ msgid "Fix errors when pressing the Skip button"
 #~ msgstr "Виправлено помилки під час натискання кнопки Пропустити"
 
-#~ msgid "io.elementary.onboarding"
-#~ msgstr "io.elementary.onboarding"
+#~ msgid "org.orbylis.onboarding"
+#~ msgstr "org.orbylis.onboarding"
